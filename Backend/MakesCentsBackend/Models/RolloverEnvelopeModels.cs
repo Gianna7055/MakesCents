@@ -52,11 +52,11 @@ namespace MakesCentsBackend.Models
         public int TransferEnvelopeId { get; set; } = 0;
     }
 
-        /// <summary>
-        /// Request used to look up a rollover envelope in the context of one specific budget month.
-        /// Built server-side from the route/JWT, same as BaseIdRequest - not sent by the client directly.
-        /// </summary>
-        public class GetRolloverEnvelopeMonthRequest
+    /// <summary>
+    /// Request used to look up a rollover envelope in the context of one specific budget month.
+    /// Built server-side from the route/JWT, same as BaseIdRequest - not sent by the client directly.
+    /// </summary>
+    public class GetRolloverEnvelopeMonthRequest
     {
         // Class properties
         public int UserId { get; set; } = 0;

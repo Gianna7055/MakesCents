@@ -156,7 +156,7 @@ namespace MakesCentsBackend.Controllers
         /// <returns></returns>
         [Authorize]
         [HttpPut("{envelopeCategoryId}")]
-        public async Task<ActionResult> UpdateEnvelopeCategoryAsync(int envelopeCategoryId, EditEnvelopeCategoryRequest envelopeCategory)
+        public async Task<ActionResult> UpdateEnvelopeCategoryAsync(int envelopeCategoryId, UpdateEnvelopeCategoryRequest envelopeCategory)
         {
             // Check to make sure the envelope category is not null
             if (envelopeCategory == null)

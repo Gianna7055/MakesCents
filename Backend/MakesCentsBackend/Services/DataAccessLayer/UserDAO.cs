@@ -175,7 +175,7 @@ namespace MakesCentsBackend.Services.DataAccessLayer
         /// </summary>
         /// <param name="user"></param>
         /// <returns></returns>
-        public async Task<BaseIdResponse> UpdateUserAsync(EditUserRequest user)
+        public async Task<BaseIdResponse> UpdateUserAsync(UpdateUserRequest user)
         {
             // Declare and initialize
             List<string> updates = new List<string>();

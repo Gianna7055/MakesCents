@@ -6,7 +6,7 @@
 /**
  * Request model to rename a budget template
  */
-export class EditBudgetTemplateRequest {
+export class UpdateBudgetTemplateRequest {
     budgetTemplateId: number;
     userId: number;
     templateName: string;

@@ -174,7 +174,7 @@ namespace MakesCentsBackend.Services.BusinessLogicLayer
         /// </summary>
         /// <param name="user">The new user to create</param>
         /// <returns></returns>
-        public async Task<BaseIdResponse> UpdateUserAsync(EditUserRequest user)
+        public async Task<BaseIdResponse> UpdateUserAsync(UpdateUserRequest user)
         {
             // Declare and initialize
             BaseIdResponse response;

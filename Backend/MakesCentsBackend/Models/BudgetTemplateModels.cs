@@ -109,7 +109,7 @@ namespace MakesCentsBackend.Models
     /// Request model to rename a budget template
     /// </summary>
     [ExportTsClass]
-    public class EditBudgetTemplateRequest
+    public class UpdateBudgetTemplateRequest
     {
         // Class properties
         public int BudgetTemplateId { get; set; } = 0;

@@ -92,7 +92,7 @@ namespace MakesCentsBackend.Services.BusinessLogicLayer
         /// </summary>
         /// <param name="template"></param>
         /// <returns></returns>
-        public async Task<BaseIdResponse> UpdateBudgetTemplateAsync(EditBudgetTemplateRequest template)
+        public async Task<BaseIdResponse> UpdateBudgetTemplateAsync(UpdateBudgetTemplateRequest template)
         {
             // Declare and initialize
             BaseIdResponse response;

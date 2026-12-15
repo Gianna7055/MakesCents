@@ -6,7 +6,7 @@
 /**
  * Request model for editing a user
  */
-export class EditUserRequest {
+export class UpdateUserRequest {
     userId: number;
     username: string;
     email: string;

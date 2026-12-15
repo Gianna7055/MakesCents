@@ -96,7 +96,7 @@ namespace MakesCentsBackend.Services.BusinessLogicLayer
         /// </summary>
         /// <param name="envelopeCategory"></param>
         /// <returns></returns>
-        public async Task<BaseIdResponse> UpdateEnvelopeCategoryAsync(EditEnvelopeCategoryRequest envelopeCategory)
+        public async Task<BaseIdResponse> UpdateEnvelopeCategoryAsync(UpdateEnvelopeCategoryRequest envelopeCategory)
         {
             // Declare and initialize
             BaseIdResponse response;

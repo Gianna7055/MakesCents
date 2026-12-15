@@ -218,7 +218,7 @@ namespace MakesCentsBackend.Services.DataAccessLayer
         /// </summary>
         /// <param name="envelopeCategory"></param>
         /// <returns></returns>
-        public async Task<BaseIdResponse> UpdateEnvelopeCategoryAsync(EditEnvelopeCategoryRequest envelopeCategory)
+        public async Task<BaseIdResponse> UpdateEnvelopeCategoryAsync(UpdateEnvelopeCategoryRequest envelopeCategory)
         {
             // Declare and initialize
             List<string> updates = new List<string>();

@@ -153,7 +153,7 @@ namespace MakesCentsBackend.Controllers
         /// <returns></returns>
         [Authorize]
         [HttpPut("{budgetTemplateId}")]
-        public async Task<ActionResult> UpdateBudgetTemplateAsync(int budgetTemplateId, EditBudgetTemplateRequest template)
+        public async Task<ActionResult> UpdateBudgetTemplateAsync(int budgetTemplateId, UpdateBudgetTemplateRequest template)
         {
             // Check to make sure the template is not null
             if (template == null)

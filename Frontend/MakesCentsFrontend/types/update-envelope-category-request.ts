@@ -6,7 +6,7 @@
 /**
  * Request model for editing an envelope category
  */
-export class EditEnvelopeCategoryRequest {
+export class UpdateEnvelopeCategoryRequest {
     envelopeCategoryId: number;
     userId: number;
     envelopeCategoryName: string;

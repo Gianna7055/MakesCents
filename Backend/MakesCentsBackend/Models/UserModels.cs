@@ -120,7 +120,7 @@ namespace MakesCentsBackend.Models
     /// Request model for editing a user
     /// </summary>
     [ExportTsClass]
-    public class EditUserRequest
+    public class UpdateUserRequest
     {
         // Class Level Properties
         public int UserId { get; set; } = 0;

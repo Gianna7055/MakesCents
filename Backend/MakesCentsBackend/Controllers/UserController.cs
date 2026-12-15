@@ -130,7 +130,7 @@ namespace MakesCentsBackend.Controllers
         /// <returns></returns>
         [HttpPut]
         [Authorize]
-        public async Task<ActionResult> UpdateUserAsync(EditUserRequest user)
+        public async Task<ActionResult> UpdateUserAsync(UpdateUserRequest user)
         {
             // Check to make sure the user is not null
             if (user == null)

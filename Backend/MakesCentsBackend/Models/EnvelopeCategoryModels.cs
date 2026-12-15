@@ -112,7 +112,7 @@ namespace MakesCentsBackend.Models
     /// Request model for editing an envelope category
     /// </summary>
     [ExportTsClass]
-    public class EditEnvelopeCategoryRequest
+    public class UpdateEnvelopeCategoryRequest
     {
         // Class properties
         public int EnvelopeCategoryId { get; set; } = 0;
