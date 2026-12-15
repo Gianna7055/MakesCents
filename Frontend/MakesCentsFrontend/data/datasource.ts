@@ -9,7 +9,8 @@ import { storage } from "../data/storage";
 //export const makesCentsUrl: string = "http://192.168.4.108:5047"; // For McDonald's
 //export const makesCentsUrl: string = "http://192.168.4.106:5047"; // For Home: Plans4you
 //export const makesCentsUrl: string = "http://192.168.4.113:5047"; // For Home: Plans4you
-export const makesCentsUrl: string = "http://192.168.4.56:5047"; // For Home: Plans4you
+// export const makesCentsUrl: string = "http://192.168.4.56:5047"; // For Home: Plans4you
+export const makesCentsUrl: string = "http://192.168.0.187:5047"; // For Apartment: SETUP-7561
 
 // Unauthenticated axios for login/register
 export const makesCentsPublicAxios = axios.create({
