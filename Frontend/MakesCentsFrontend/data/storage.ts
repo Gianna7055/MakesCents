@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const KEYS = {
   token: 'token',
   budgetId: 'budgetId',
+  budgetMonthId: "budgetMonthId",
 };
 
 export const storage = {
@@ -17,4 +18,11 @@ export const storage = {
     return id ? parseInt(id) : null;
   },
   removeBudgetId: () => AsyncStorage.removeItem(KEYS.budgetId),
+
+  saveBudgetMonthId: (id: number) => AsyncStorage.setItem(KEYS.budgetMonthId, id.toString()),
+  getBudgetMonthId: async () => {
+    const id = await AsyncStorage.getItem(KEYS.budgetMonthId);
+    return id ? parseInt(id) : null;
+  },
+  removeBudgetMonthId: () => AsyncStorage.removeItem(KEYS.budgetMonthId),
 };

@@ -13,38 +13,25 @@ import { SummaryAccountDTOModel } from "@/types/summary-account-dto-model";
 import { handleAxiosError } from "@/utils/axiosErrorHandler";
 import { jsonReviver } from "@/utils/mappers/jsonReplacer";
 import { router } from "expo-router";
+import { useBudget } from "@/context/budget-context";
+import { getAllAccounts } from "@/api/accounts";
 
 export default function Accounts() {
-  const [budgetId, setBudgetId] = useState<number>(0);
+  const { budgetId, budgetMonthId } = useBudget();
   const [accounts, setAccounts] = useState<SummaryAccountDTOModel[]>([]);
 
   // Run on create (constructor)
   useEffect(() => {
+    if (!budgetId)
+    {
+      // Clear the previous budget's accounts and exit
+      setAccounts([]);
+      return;
+    }
     const main = async () => {
-      // Load budget id from storage
-      const storedBudgetId = await storage.getBudgetId();
-
-      setBudgetId(storedBudgetId || 0);
-      //console.log("Accounts Page BudgetId:", storedBudgetId);
-
       try {
-        //console.log("BudgetId:", storedBudgetId);
-        // Load transactions from the backend
-        const axiosResponse: AxiosResponse = await makesCentsAxios.get(
-          `/api/accounts/budget/${storedBudgetId}`,
-        );
-        // Get the response
-        const response: GetAllAccountsResponse = JSON.parse(
-          JSON.stringify(axiosResponse.data),
-          jsonReviver,
-        );
-
-        // Sort the accounts by the account name
-        setAccounts(
-          response.accounts.sort((a, b) =>
-            a.accountName.localeCompare(b.accountName),
-          ),
-        );
+        // Get the accounts and set the list
+        setAccounts(await getAllAccounts(budgetId));
       } catch (error: any) {
         handleAxiosError(error);
       }

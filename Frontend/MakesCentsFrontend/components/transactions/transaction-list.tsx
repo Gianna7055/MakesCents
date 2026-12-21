@@ -1,37 +1,26 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { View, Text } from "react-native";
 import { SummaryTransactionDTOModel } from "@/types/summary-transaction-dto-model";
 import TransactionCard from "@/components/transactions/transaction-card";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { storage } from "@/data/storage";
 import { globalStyles, screenHeight } from "@/css/globalStyles";
 
 type TransactionListProps = {
+  budgetId: number;
   transactions: SummaryTransactionDTOModel[];
 };
 
 export default function TransactionList(props: TransactionListProps) {
-  const [budgetId, setBudgetId] = useState<number>(0);
+  const budgetId = props.budgetId;
 
-  useEffect(() => {
-    const loadBudgetId = async () => {
-      const storedBudgetId = await storage.getBudgetId();
-      setBudgetId(storedBudgetId || 0);
-    };
-    loadBudgetId();
-  }, []);
-
-  const transactionList = (props.transactions || []).map(
-    (transaction: SummaryTransactionDTOModel) => {
-      return (
-        // Returns a table row
-        <TransactionCard
-          key={transaction.transactionId}
-          transaction={transaction}
-        />
-      );
-    },
-  );
+  const transactionList = (props.transactions || []).map((transaction) => {
+    return (
+      <TransactionCard
+        key={transaction.transactionId}
+        transaction={transaction}
+      />
+    );
+  });
   return (
     <SafeAreaView>
       <View style={{ marginVertical: -(screenHeight * 0.02) }}>
@@ -42,7 +31,7 @@ export default function TransactionList(props: TransactionListProps) {
             <Text style={globalStyles.emptyListText}>No Transactions</Text>
           </View>
         ) : (
-          <>{transactionList}</>
+          transactionList
         )}
       </View>
     </SafeAreaView>
