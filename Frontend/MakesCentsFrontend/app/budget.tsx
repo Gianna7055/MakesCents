@@ -382,7 +382,7 @@ export default function Budget() {
             name="Create Budget"
             onPress={() =>
               router.push(
-                `/new-edit-screens/new-budget?year=${emptySlot?.year}&month=${emptySlot?.month}`,
+                `/new-edit-screens/new-budget-month?year=${emptySlot?.year}&month=${emptySlot?.month}`,
               )
             }
             variant="primary"
@@ -447,7 +447,7 @@ export default function Budget() {
 
       {/* Budget picker modal */}
       <Modal visible={budgetsModalVisible} transparent animationType="slide">
-        <View style={styles.modalOverlay}>
+        <View style={styles.modalBackground}>
           <View style={styles.modalContent}>
             <Text style={[globalStyles.centeredTitle, { marginBottom: 15 }]}>
               Select a Budget
@@ -487,7 +487,7 @@ export default function Budget() {
         transparent
         animationType="slide"
       >
-        <View style={styles.modalOverlay}>
+        <View style={styles.modalBackground}>
           <View style={styles.modalContent}>
             <Text style={[globalStyles.centeredTitle, { marginBottom: 15 }]}>
               Select an Envelope Category to Edit
@@ -562,7 +562,7 @@ const styles = StyleSheet.create({
     elevation: 5,
     alignItems: "flex-end",
   },
-  modalOverlay: {
+  modalBackground: {
     flex: 1,
     justifyContent: "center",
     backgroundColor: "rgba(0,0,0,0.5)",
