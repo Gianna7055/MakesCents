@@ -15,7 +15,8 @@
           "NSAllowsLocalNetworking": true
         }
       },
-      "bundleIdentifier": "com.gianna7055.MakesCentsFrontend"
+      "bundleIdentifier": "com.gianna7055.MakesCentsFrontend",
+      "deploymentTarget": "16.0"
     },
     "android": {
       "adaptiveIcon": {
@@ -33,7 +34,8 @@
     },
     "plugins": [
       "expo-router",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "expo-build-properties"
     ],
     "experiments": {
       "typedRoutes": true,

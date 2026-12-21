@@ -31,8 +31,17 @@ Repo for the Makes Cents Capstone Project
 
 # Commands
 
-To run typegen: From the MakesCentsBackend folder: run dotnet build, then dotnet-typegen generate
-To run docFX: From the MakesCentsBackend folder: run docfx docfx.json --serve
+## To run typegen
+
+0. Navigate to the MakesCentsBackend folder in Visual Studio Terminal
+1. Remove-Item -Recurse -Force ../../Frontend/MakesCentsFrontend/types
+2. dotnet build
+3. dotnet-typegen generate
+
+## To run docFX:
+
+0. Navigate to the MakesCentsBackend folder
+1. docfx docfx.json --serve
 
 # Usernames and Password ("[Username]": "[Password]")
 
