@@ -67,11 +67,11 @@ namespace MakesCentsBackend.Controllers
         /// <summary>
         /// HTTP GET method to get a payment transaction and its splits
         /// </summary>
-        /// <param name="paymentTransactionId"></param>
+        /// <param name="transactionId"></param>
         /// <returns></returns>
         [Authorize]
-        [HttpGet("{paymentTransactionId}")]
-        public async Task<ActionResult> GetPaymentTransactionAsync(int paymentTransactionId)
+        [HttpGet("{transactionId}")]
+        public async Task<ActionResult> GetPaymentTransactionAsync(int transactionId)
         {
             // Declare and initialize
             GetPaymentTransactionResponse response;
@@ -81,7 +81,7 @@ namespace MakesCentsBackend.Controllers
 
             // Set the user and transaction ids in the request
             request.UserId = userId;
-            request.EntityId = paymentTransactionId;
+            request.EntityId = transactionId;
             // Call the logic method
             response = await _paymentTransactionLogic.GetPaymentTransactionAsync(request);
             // Check if the response came back as not found
@@ -91,7 +91,7 @@ namespace MakesCentsBackend.Controllers
                 {
                     status = response.HttpStatus,
                     message = response.Message,
-                    paymentTransactionId = paymentTransactionId
+                    transactionId = transactionId
                 });
             }
             else if (response.HttpStatus != 200)
